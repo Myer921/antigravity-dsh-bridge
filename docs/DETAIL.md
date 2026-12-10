@@ -5,6 +5,13 @@
 - 模型运行时：DSH 通过 `127.0.0.1:8792/v1` 调用 agy，工具调用经 MCP 投影回 DSH，由 DSH 自己执行审批、沙箱和记录。
 - 原生控制台：DSH 左侧「Antigravity」面板展示桥状态、模型、工作区 roots、ACP 会话和活动请求；「新建 agy 对话」仍然创建普通 DSH Session。
 
+两个端口都由本插件在 Host 侧监听，agy 全程走 stdio、不监听端口：
+
+- `8792` 南向：DSH 的 `llm-pi-ai` provider 连进来，插件把请求转成 agy 的 ACP/print 会话。
+- `8793` 北向：插件通过 ACP `session/new` 的 `mcpServers` 把地址和 Bearer token 递给 agy，agy 连进来调用 DSH 投影的工具。
+
+`mcp.enabled: false` 可关掉 8793（同时失去工具投影）；8792 是 provider 的依赖，不可关。
+
 浏览器只访问 DSH 同源的 `/api/agy/state`、`/api/agy/roots`、`/api/agy/cancel`、`/api/agy/quota`。MCP token、环境变量、提示词正文和工具参数不会进入这些响应。
 
 ## 安装前置

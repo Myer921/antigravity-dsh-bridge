@@ -91,12 +91,12 @@ bundle 默认插一行 `agy-bridge`，可以按需覆盖：
   name: 'antigravity-dsh-bridge'
   config:
     binary: agy              # agy 可执行文件，默认从 PATH 找
-    port: 8792               # 模型通道
+    port: 8792               # 模型通道；改端口见「两个端口分别是什么」
     bridgeToken: ''          # 设置后 /v1 校验 Authorization: Bearer
     proxyUrl: ''             # 留空直连；只对 gemini 系生效
     geminiModels: ['gemini-3.8-flash-high', 'gemini-3.8-flash-medium', 'gemini-3.8-flash-low']
     mcp:
-      port: 8793
+      port: 8793             # MCP 通道；改端口同样要同步 provider baseURL
       roots: ['/path/to/allowed/root']
       allowWrite: false
       allowBash: false
@@ -104,6 +104,21 @@ bundle 默认插一行 `agy-bridge`，可以按需覆盖：
 ```
 
 `mcp.roots` 为空时会回落到 `$HOME` 并打警告。`allowWrite` / `allowBash` 默认关闭。
+
+## 两个端口分别是什么
+
+这两个端口都是本插件在 Host 侧起的，不是 agy 开的。agy 全程走 stdio——`spawn('agy', ['acp'], { stdio: ['pipe','pipe','pipe'] })`——插件不连 agy 的任何端口。
+
+| 端口 | 谁监听 | 谁连接 | 作用 |
+|---|---|---|---|
+| 8792 | 插件（`lib/index.js` 的 bridge） | DSH 的 `llm-pi-ai` provider | 南向模型入口：`/v1/chat/completions`、`/health`、`/admin/roots` |
+| 8793 | 插件（`lib/mcp.js` 的 MCP server） | agy 子进程 | 北向工具入口：`/mcp`，agy 调 `dsh__*` 工具，插件翻成 `tool_calls` 交回 DSH |
+
+8793 不是自己找上来的：插件在 ACP `session/new` 的 `mcpServers` 参数里把 `http://127.0.0.1:8793/mcp` 连同 `Authorization: Bearer` 一起递给 agy。token 存在 `$DSH_HOME/agy/mcp-token`，权限 0600。
+
+`mcp.enabled: false` 可以整个关掉 8793，代价是 agy 看不到 DSH 的工具；8792 关不掉，provider 要连它。两个端口都只绑 `127.0.0.1`。
+
+改端口要动两处：插件配置里的 `port` / `mcp.port`，以及 profile 里 provider 的 `baseURL`。只改一处，请求会打到没人监听的地址上。
 
 ## 三条链路
 
