@@ -1,0 +1,76 @@
+{
+  "name": "antigravity-dsh-bridge",
+  "version": "0.3.0",
+  "description": "Antigravity (agy) 模型桥 + DSH 原生控制台：OpenAI 兼容接口、MCP 工具回环、状态/模型/工作区/诊断面板",
+  "license": "MIT",
+  "author": "Myer921",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Myer921/antigravity-dsh-bridge.git"
+  },
+  "homepage": "https://github.com/Myer921/antigravity-dsh-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/Myer921/antigravity-dsh-bridge/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "antigravity",
+    "agy",
+    "openai-compatible",
+    "mcp",
+    "gemini",
+    "llm-bridge"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/**/*.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "scripts",
+    "src",
+    "test"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:client": "node scripts/build-client.mjs",
+    "check:client": "node scripts/build-client.mjs --check",
+    "check:identifiers": "node test/identifiers.mjs --self-test",
+    "check:all": "npm test && npm run check:client && npm run check:identifiers"
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "^0.2.2-rc.5"
+  }
+}

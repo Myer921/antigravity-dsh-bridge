@@ -1,0 +1,48 @@
+# 测试夹具：模拟 profile 里 llm-pi-ai 的 agy provider 段。
+# 故意混用两种 input 写法（内联数组 / 多行列表），用来锁住测试的兼容性，
+# 避免真实 profile 的排版一变测试就假红。
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      agy:
+        displayName: Antigravity (agy CLI 桥)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8792/v1
+        apiKeyEnv: AGY_BRIDGE_KEY
+        models:
+          - id: gemini-3.8-flash-high
+            name: Gemini 3.8 Flash High (agy)
+            contextWindow: 1000000
+            input: [text, image]
+          - id: gemini-3.8-flash-medium
+            name: Gemini 3.8 Flash Medium (agy)
+            contextWindow: 1000000
+            input: [text, image]
+          - id: gemini-3.8-flash-low
+            name: Gemini 3.8 Flash Low (agy)
+            contextWindow: 1000000
+            input: [text, image]
+          - id: claude-sonnet-4-6
+            name: Claude Sonnet 4.6 (agy)
+            contextWindow: 200000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+          - id: claude-opus-4-6-thinking
+            name: Claude Opus 4.6 Thinking (agy)
+            contextWindow: 200000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+          - id: gpt-oss-120b-medium
+            name: GPT-OSS 120B Medium (agy)
+            contextWindow: 128000
+            input:
+              - text
+              - image
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"

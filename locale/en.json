@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Antigravity bridge",
+    "description": "Bridges agy CLI into DSH as a native model and tool runtime, with status, model, workspace, and diagnostics panels.",
+    "detail": "docs/DETAIL.md"
+  }
+}

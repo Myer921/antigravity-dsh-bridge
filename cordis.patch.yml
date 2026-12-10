@@ -1,0 +1,5 @@
+# dsh-agy：把 agy CLI 桥成 OpenAI 兼容端口的宿主插件。
+# 只负责「起服务」；模型路由由 profile 层 llm-pi-ai 的 agy provider 指向本端口。
+- insert:
+    - id: agy-bridge
+      name: 'antigravity-dsh-bridge'

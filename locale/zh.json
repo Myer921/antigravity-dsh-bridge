@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Antigravity 桥",
+    "description": "把 agy CLI 桥成 DSH 原生模型与工具运行时，并提供状态、模型、工作区和诊断面板。",
+    "detail": "docs/DETAIL.md"
+  }
+}

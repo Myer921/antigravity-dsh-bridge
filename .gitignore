@@ -1,0 +1,9 @@
+node_modules/
+*.bak
+*.bak-*
+*.tgz
+*.log
+.DS_Store
+.idea/
+.vscode/
+coverage/
